@@ -310,7 +310,7 @@ actor _Tester
           // We know this impacts lldb 14 and 15. 17 works like earlier lldb
           // versions. We haven't tested with lldb 16.
           try
-            let idx1 = _out_buf.find("stop reason =")?
+            let idx1 = _out_buf.find("stop reason = signal")?
             exit_code' = -1
           end
         end
