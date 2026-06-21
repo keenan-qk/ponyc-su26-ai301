@@ -62,7 +62,7 @@ jobs:
             directives: runtimestats
           - image: ghcr.io/ponylang/ponyc-ci-x86-64-unknown-linux-ubuntu24.04-builder:20250115
             debugger: lldb
-            directives: runtime_tracing
+            directives: vanilla
 
     name: use ${{ matrix.directives }}
     container:
@@ -85,8 +85,15 @@ jobs:
         if: steps.restore-libs.outputs.cache-hit != 'true'
         run: make libs build_flags=-j8
       - name: Build Debug Runtime
+        if: matrix.directives != 'vanilla'
         run: |
           make configure arch=x86-64 config=debug use=${{ matrix.directives }}
+          make build config=debug
+
+      - name: Build Debug Runtime
+        if: matrix.directives == 'vanilla'
+        run: |
+          make configure arch=x86-64 config=debug
           make build config=debug
       - name: Verify dtrace build leaves the source tree clean
         if: matrix.directives == 'dtrace'
@@ -96,8 +103,15 @@ jobs:
       - name: Test with Debug Runtime
         run: make test-ci-core config=debug usedebugger='${{ matrix.debugger }}' test_full_program_timeout=120
       - name: Build Release Runtime
+        if: matrix.directives != 'vanilla'
         run: |
           make configure arch=x86-64 config=release use=${{ matrix.directives }}
+          make build config=release
+
+      - name: Build Release Runtime
+        if: matrix.directives == 'vanilla'
+        run: |
+          make configure arch=x86-64 config=release
           make build config=release
       - name: Test with Release Runtime
         run: make test-ci-core config=release usedebugger='${{ matrix.debugger }}'

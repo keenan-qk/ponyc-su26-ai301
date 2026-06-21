@@ -57,13 +57,13 @@ jobs:
         run: make libs build_flags=-j8
       - name: Build Debug Runtime
         run: |
-          make configure arch=x86-64 config=debug
+          make configure arch=x86-64 config=debug use=runtime_tracing
           make build config=debug
       - name: Test with Debug Runtime
         run: make test-ci-core config=debug usedebugger='${{ matrix.debugger }}'
       - name: Build Release Runtime
         run: |
-          make configure arch=x86-64 config=release
+          make configure arch=x86-64 config=release use=runtime_tracing
           make build config=release
       - name: Test with Release Runtime
         run: make test-ci-core config=release usedebugger='${{ matrix.debugger }}'
@@ -89,13 +89,13 @@ jobs:
         run: make libs build_flags=-j4
       - name: Build Debug Runtime
         run: |
-          make configure arch=armv8 config=debug
+          make configure arch=armv8 config=debug use=runtime_tracing
           make build config=debug
       - name: Test with Debug Runtime
         run: make test-ci-core config=debug
       - name: Build Release Runtime
         run: |
-          make configure arch=armv8 config=release
+          make configure arch=armv8 config=release use=runtime_tracing
           make build config=release
       - name: Test with Release Runtime
         run: make test-ci-core config=release

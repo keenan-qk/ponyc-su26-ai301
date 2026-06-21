@@ -86,7 +86,7 @@ jobs:
           key: libs-${{ matrix.image }}-${{ hashFiles('Makefile', 'CMakeLists.txt', 'lib/CMakeLists.txt', 'lib/llvm/patches/*') }}
       - name: Build Debug Runtime
         run: |
-          make configure config=debug
+          make configure config=debug use=runtime_tracing
           make build config=debug
       - name: Run Stress Test
         run: make ${{ matrix.target }} config=debug usedebugger='${{ matrix.debugger }}'
@@ -196,7 +196,7 @@ jobs:
             -v ${{ github.workspace }}:/home/pony/project \
             -w /home/pony/project \
             ${{ matrix.image }} \
-            bash -c "make configure arch=armv8-a config=debug && make build config=debug"
+            bash -c "make configure arch=armv8-a config=debug use=runtime_tracing && make build config=debug"
       - name: Run Stress Test
         run: |
           docker run --rm \
